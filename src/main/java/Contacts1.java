@@ -338,7 +338,8 @@ public class Contacts1 {
      */
 
     /**
-     * Shows a message to the user
+     * Shows a message to the user.
+     * This will be in a well formatted way.
      */
     private static void showToUser(String... message) {
         for (String m : message) {
