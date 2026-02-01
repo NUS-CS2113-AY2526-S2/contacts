@@ -151,6 +151,10 @@ public class Contacts1 {
      * ====================================================================
      */
 
+    /**
+     * shows welcome message to the user.
+     * this will be in a well-formatted way.
+     */
     private static void showWelcomeMessage() {
         showToUser(DIVIDER, DIVIDER, VERSION, MESSAGE_WELCOME, DIVIDER);
     }
