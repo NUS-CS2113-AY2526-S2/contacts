@@ -150,7 +150,10 @@ public class Contacts1 {
      * signature anyway.
      * ====================================================================
      */
-
+    /**
+     * Shows the message to the user
+     * this will be in a well formatted way
+     */
     private static void showWelcomeMessage() {
         showToUser(DIVIDER, DIVIDER, VERSION, MESSAGE_WELCOME, DIVIDER);
     }
