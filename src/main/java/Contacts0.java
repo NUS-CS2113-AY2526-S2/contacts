@@ -3,14 +3,12 @@ import java.util.Scanner;
 
 public class Contacts0 {
 
+    public static final int MAX_NUM_PEOPLE_IN_ADDRESSBOOK = 100;
+
     public static void main(String[] args) {
         final Scanner SCANNER = new Scanner(System.in);
-        System.out.println("|| ===================================================");
-        System.out.println("|| ===================================================");
-        System.out.println("|| Contacts - Version 0.0");
-        System.out.println("|| Welcome to Contacts!");
-        System.out.println("|| ===================================================");
-        String[][] list = new String[100][3];
+        showWelcomeMessage();
+        String[][] list = new String[MAX_NUM_PEOPLE_IN_ADDRESSBOOK][3];
         int count = 0;
         while (true) {
             System.out.print("|| " + "Enter command: ");
@@ -76,20 +74,7 @@ public class Contacts0 {
                         decodeResult[0], decodeResult[1], decodeResult[2]);
                 break;
             case "list":
-                String[][] toBeDisplayed = list;
-                final StringBuilder messageAccumulator = new StringBuilder();
-                for (int i = 0; i < count; i++) {
-                    final String[] person = toBeDisplayed[i];
-                    final int displayIndex = i + 1;
-                    messageAccumulator.append('\t').append(String.format("%1$d. ", displayIndex))
-                            .append(String.format("%1$s  Phone Number: %2$s  Email: %3$s", person[0], person[1], person[2]))
-                            .append(System.lineSeparator()).append("|| ");
-                }
-                String listAsString = messageAccumulator.toString();
-                for (String m1 : new String[]{listAsString}) {
-                    System.out.println("|| " + m1);
-                }
-                feedback = String.format("%1$d persons found!", count);
+                feedback = extractList(list, count);
                 break;
             case "clear":
                 list = new String[100][3];
@@ -97,19 +82,7 @@ public class Contacts0 {
                 feedback = "Contacts have been cleared!";
                 break;
             case "help":
-                feedback = (String.format("%1$s: %2$s", "add", "Adds a person to contacts.") + (System.lineSeparator() + "|| ")
-                        + String.format("\tParameters: %1$s", "NAME "
-                        + "p/" + "PHONE_NUMBER "
-                        + "e/" + "EMAIL") + (System.lineSeparator() + "|| ")
-                        + String.format("\tExample: %1$s", "add" + " John Doe p/98765432 e/johnd@gmail.com") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
-                        + (String.format("%1$s: %2$s", "list", "Displays all persons as a list with index numbers.") + (System.lineSeparator() + "|| ")
-                        + String.format("\tExample: %1$s", "list") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
-                        + (String.format("%1$s: %2$s", "clear", "Clears all contacts.") + (System.lineSeparator() + "|| ")
-                        + String.format("\tExample: %1$s", "clear") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
-                        + (String.format("%1$s: %2$s", "exit", "Exits the program.") + (System.lineSeparator() + "|| ")
-                        + String.format("\tExample: %1$s", "exit")) + (System.lineSeparator() + "|| ") + (System.lineSeparator() + "|| ")
-                        + (String.format("%1$s: %2$s", "help", "Shows program usage instructions.") + (System.lineSeparator() + "|| ")
-                        + String.format("\tExample: %1$s", "help"));
+                feedback = extractHelp();
                 break;
             case "exit":
                 for (String m1 : new String[]{"Exiting Contacts... Good bye!",
@@ -144,5 +117,50 @@ public class Contacts0 {
                 System.out.println("|| " + m);
             }
         }
+    }
+
+    private static void showWelcomeMessage() {
+        System.out.println("|| ===================================================");
+        System.out.println("|| ===================================================");
+        System.out.println("|| Contacts - Version 0.1");
+        System.out.println("|| Welcome to Contacts!");
+        System.out.println("|| ===================================================");
+    }
+
+    private static String extractHelp() {
+        String feedback;
+        feedback = (String.format("%1$s: %2$s", "add", "Adds a person to contacts.") + (System.lineSeparator() + "|| ")
+                + String.format("\tParameters: %1$s", "NAME "
+                + "p/" + "PHONE_NUMBER "
+                + "e/" + "EMAIL") + (System.lineSeparator() + "|| ")
+                + String.format("\tExample: %1$s", "add" + " John Doe p/98765432 e/johnd@gmail.com") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
+                + (String.format("%1$s: %2$s", "list", "Displays all persons as a list with index numbers.") + (System.lineSeparator() + "|| ")
+                + String.format("\tExample: %1$s", "list") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
+                + (String.format("%1$s: %2$s", "clear", "Clears all contacts.") + (System.lineSeparator() + "|| ")
+                + String.format("\tExample: %1$s", "clear") + (System.lineSeparator() + "|| ")) + (System.lineSeparator() + "|| ")
+                + (String.format("%1$s: %2$s", "exit", "Exits the program.") + (System.lineSeparator() + "|| ")
+                + String.format("\tExample: %1$s", "exit")) + (System.lineSeparator() + "|| ") + (System.lineSeparator() + "|| ")
+                + (String.format("%1$s: %2$s", "help", "Shows program usage instructions.") + (System.lineSeparator() + "|| ")
+                + String.format("\tExample: %1$s", "help"));
+        return feedback;
+    }
+
+    private static String extractList(String[][] list, int count) {
+        String feedback;
+        String[][] toBeDisplayed = list;
+        final StringBuilder messageAccumulator = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            final String[] person = toBeDisplayed[i];
+            final int displayIndex = i + 1;
+            messageAccumulator.append('\t').append(String.format("%1$d. ", displayIndex))
+                    .append(String.format("%1$s  Phone Number: %2$s  Email: %3$s", person[0], person[1], person[2]))
+                    .append(System.lineSeparator()).append("|| ");
+        }
+        String listAsString = messageAccumulator.toString();
+        for (String m1 : new String[]{listAsString}) {
+            System.out.println("|| " + m1);
+        }
+        feedback = String.format("%1$d persons found!", count);
+        return feedback;
     }
 }
